@@ -1,5 +1,6 @@
 import { FilesManager } from "@/modules/files";
 import { connectToMongoDb } from "@/modules/mongoDb";
+import { ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET (req: NextRequest, { params } : { params: any }) {
@@ -13,7 +14,7 @@ export async function GET (req: NextRequest, { params } : { params: any }) {
   const { dbConnection } = await connectToMongoDb();
   // Auth removed - temporarily allowing all access
   // TODO: Implement new authentication
-  const user = { _id: 'temp-user-id' }; // Temporary user object
+  const user = { _id: new ObjectId() }; // Temporary user object
 
   // Generate presigned URL
   const filesManager = new FilesManager({ dbConnection });
