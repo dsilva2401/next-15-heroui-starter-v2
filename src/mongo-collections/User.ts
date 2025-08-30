@@ -8,10 +8,6 @@ export interface UserStruct {
   familyName?: string
   email?: string
   profilePictureUrl?: string
-  authMethod: {
-    type: 'kinde'
-    kindeId: string
-  }
 }
 
 export type UserDocument = UserStruct & MongoDocument
@@ -22,19 +18,10 @@ const collectionSchema = {
     givenName: { type: 'string' },
     familyName: { type: 'string' },
     email: { type: 'string' },
-    profilePictureUrl: { type: 'string' },
-    authMethod: {
-      type: 'object',
-      properties: {
-        type: { const: 'kinde' },
-        kindeId: { type: 'string' }
-      },
-      required: ['type', 'kindeId']
-    }
+    profilePictureUrl: { type: 'string' }
   },
   required: [
-    'givenName',
-    'authMethod'
+    'givenName'
   ]
 }
 

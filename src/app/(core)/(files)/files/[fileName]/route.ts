@@ -1,4 +1,3 @@
-import { getUserAuthStatusForAPI } from "@/modules/auth";
 import { FilesManager } from "@/modules/files";
 import { connectToMongoDb } from "@/modules/mongoDb";
 import { CoreFileCollection } from "@/mongo-collections/CoreFile";
@@ -21,12 +20,8 @@ export async function GET (req: NextRequest, { params }: { params: Promise<{ fil
     const { signedUrl } = await filesManager.generateDownloadUrl({ s3Key: file.s3Key });
     return NextResponse.redirect(new URL(signedUrl));
   }
-  const { user } = await getUserAuthStatusForAPI({ dbConnection });
-  if (!user || file.userId.toString() !== user._id.toString()) {
-    return NextResponse.json({
-      status: 'not authenticated',
-    })
-  }
+  // Auth removed - temporarily allowing all access
+  // TODO: Implement new authentication
   const { signedUrl } = await filesManager.generateDownloadUrl({ s3Key: file.s3Key });
   return NextResponse.redirect(new URL(signedUrl));
 }

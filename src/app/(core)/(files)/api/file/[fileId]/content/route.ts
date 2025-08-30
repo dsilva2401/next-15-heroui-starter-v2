@@ -1,4 +1,3 @@
-import { getUserAuthStatusForAPI } from "@/modules/auth";
 import { FilesManager } from "@/modules/files";
 import { connectToMongoDb } from "@/modules/mongoDb";
 import { CoreFileCollection } from "@/mongo-collections/CoreFile";
@@ -9,16 +8,18 @@ export async function PUT (req: NextRequest, { params } : { params: Promise<{ fi
   const { contentBase64, mimeType } = await req.json() as { contentBase64: string, mimeType?: string };
   const { fileId } = await params
   const { dbConnection } = await connectToMongoDb();
-  const { user, nextResponse } = await getUserAuthStatusForAPI({ dbConnection });
-  if (!user) { return nextResponse }
+  // Auth removed - temporarily allowing all access
+  // TODO: Implement new authentication
+  const user = null;
   const coreFileCollection = new CoreFileCollection({ dbConnection });
   const fileData = await coreFileCollection.findOne({ _id: new ObjectId(fileId) });
   if (!fileData) {
     return NextResponse.json({ error: 'File not found' }, { status: 404 });
   }
-  if (fileData.userId.toString() !== user._id.toString()) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  // Auth check disabled
+  // if (fileData.userId.toString() !== user._id.toString()) {
+  //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  // }
   const filesManager = new FilesManager({ dbConnection });
   await filesManager.updateFileContent({ 
     fileId: new ObjectId(fileId),

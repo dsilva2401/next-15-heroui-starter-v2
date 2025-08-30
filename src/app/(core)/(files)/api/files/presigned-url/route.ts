@@ -1,4 +1,3 @@
-import { getUserAuthStatusForAPI } from "@/modules/auth";
 import { FilesManager } from "@/modules/files";
 import { connectToMongoDb } from "@/modules/mongoDb";
 import { NextRequest, NextResponse } from "next/server";
@@ -12,14 +11,15 @@ export async function GET (req: NextRequest, { params } : { params: any }) {
     size: number
   }
   const { dbConnection } = await connectToMongoDb();
-  const { nextResponse, user } = await getUserAuthStatusForAPI({ dbConnection });
-  if (!user) { return nextResponse }
+  // Auth removed - temporarily allowing all access
+  // TODO: Implement new authentication
+  const user = { _id: 'temp-user-id' }; // Temporary user object
 
   // Generate presigned URL
   const filesManager = new FilesManager({ dbConnection });
   const { signedUrl, newFileName, fileUrl, fileId } = await filesManager.generateUploadUrl({ 
     fileData: {
-      userId: user._id,
+      userId: user._id, // Will need proper user ID from new auth
       originalFileName: fileData.name,
       isPublic: fileIsPublic,
       mimeType: fileData.type,
