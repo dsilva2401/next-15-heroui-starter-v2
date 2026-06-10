@@ -9,29 +9,32 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@aws-sdk/client-lambda": "^3.758.0",
-    "@aws-sdk/client-s3": "^3.758.0",
-    "@aws-sdk/s3-request-presigner": "^3.758.0",
-    "@heroui/react": "^2.6.14",
-    "@types/chai": "^5.0.1",
-    "axios": "^1.7.9",
-    "chai": "^5.2.0",
-    "framer-motion": "^12.0.6",
+    "@aws-sdk/client-lambda": "^3.1065.0",
+    "@aws-sdk/client-s3": "^3.1065.0",
+    "@aws-sdk/s3-request-presigner": "^3.1065.0",
+    "@heroui/react": "^2.8.10",
+    "@types/chai": "^5.2.3",
+    "axios": "^1.17.0",
+    "chai": "^5.3.3",
+    "framer-motion": "^12.40.0",
     "jsonschema": "^1.5.0",
-    "lucide-react": "^0.474.0",
-    "mime-types": "^2.1.35",
-    "mongodb": "^6.13.1",
-    "next": "15.1.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "lucide-react": "^1.17.0",
+    "mime-types": "^3.0.2",
+    "mongodb": "^6.21.0",
+    "next": "^16.2.9",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "@types/mime-types": "^2.1.4",
-    "@types/node": "^20",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "postcss": "^8",
+    "postcss": "^8.5.10",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
   }
 }
